@@ -1,8 +1,5 @@
 # opencode-bell
 
-<!-- TODO: replace with actual recording -->
-<p align="center"><img src="./docs/demo.gif" alt="opencode-bell demo" width="600"></p>
-
 Never miss an OpenCode prompt again.
 
 - Zero dependencies — single-file plugin
