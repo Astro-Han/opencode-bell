@@ -16,7 +16,7 @@ Add the plugin to `~/.config/opencode/opencode.json`:
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["opencode-bell@0.2.0"]
+  "plugin": ["opencode-bell@0.3.0"]
 }
 ```
 
@@ -33,6 +33,7 @@ Two environment variables control behavior:
 | Variable | Default | Description |
 |---|---|---|
 | `OPENCODE_BELL_EVENTS` | `permission.asked,question.asked,session.idle,session.error` | Comma-separated list of events that trigger the bell |
+| `OPENCODE_BELL_OUTPUTS` | `bell` | Comma-separated output methods: `bell` and/or `osc` |
 | `OPENCODE_BELL_DEBOUNCE` | `1200` | Minimum ms between repeated bells for the same event type and session. Must be >= 1; 0 or negative falls back to default |
 
 Example — bell only on permission requests, with a 5-second debounce:
@@ -40,6 +41,12 @@ Example — bell only on permission requests, with a 5-second debounce:
 ```sh
 export OPENCODE_BELL_EVENTS="permission.asked"
 export OPENCODE_BELL_DEBOUNCE="5000"
+```
+
+Example — terminal notification plus bell, similar to Claude Code's `iterm2_with_bell` style:
+
+```sh
+export OPENCODE_BELL_OUTPUTS="bell,osc"
 ```
 
 ## Supported Events
@@ -53,7 +60,9 @@ export OPENCODE_BELL_DEBOUNCE="5000"
 
 ## How it works
 
-The plugin writes the BEL character (`\x07`) to stdout. Your terminal emulator interprets it — typically as an audio beep, a visual flash, or a dock badge, depending on your terminal settings.
+The plugin writes the BEL character (`\x07`) to stdout by default. Your terminal emulator interprets it — typically as an audio beep, a visual flash, or a dock badge, depending on your terminal settings.
+
+When `OPENCODE_BELL_OUTPUTS` includes `osc`, the plugin also writes an OSC 9 terminal notification escape sequence. Terminals that support OSC 9 can turn it into a native-looking notification; unsupported terminals usually ignore it.
 
 ## Troubleshooting
 

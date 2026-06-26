@@ -317,3 +317,61 @@ test("TTY guard: does not write BEL when isTTY is undefined", async (t) => {
     process.stdout.write = origWrite
   }
 })
+
+// --- 6. Output config ---
+
+test("OPENCODE_BELL_OUTPUTS=osc: writes OSC 9 notification without BEL", async () => {
+  process.env.OPENCODE_BELL_OUTPUTS = "osc"
+  const writes = []
+
+  const origIsTTY = Object.getOwnPropertyDescriptor(process.stdout, "isTTY")
+  const origWrite = process.stdout.write.bind(process.stdout)
+  Object.defineProperty(process.stdout, "isTTY", { value: true, configurable: true })
+  process.stdout.write = (data) => { writes.push(data); return true }
+
+  try {
+    const { OpencodeBellPlugin: PluginOsc } =
+      await import("../index.js?test=outputs-osc")
+    const plugin = await PluginOsc()
+
+    await plugin.event({ event: { type: "question.asked", properties: { sessionID: "s-osc" } } })
+
+    assert.deepEqual(writes, ["\x1b]9;OpenCode question asked\x07"])
+  } finally {
+    delete process.env.OPENCODE_BELL_OUTPUTS
+    if (origIsTTY) {
+      Object.defineProperty(process.stdout, "isTTY", origIsTTY)
+    } else {
+      delete process.stdout.isTTY
+    }
+    process.stdout.write = origWrite
+  }
+})
+
+test("OPENCODE_BELL_OUTPUTS=bell,osc: writes OSC 9 notification and BEL", async () => {
+  process.env.OPENCODE_BELL_OUTPUTS = "bell,osc"
+  const writes = []
+
+  const origIsTTY = Object.getOwnPropertyDescriptor(process.stdout, "isTTY")
+  const origWrite = process.stdout.write.bind(process.stdout)
+  Object.defineProperty(process.stdout, "isTTY", { value: true, configurable: true })
+  process.stdout.write = (data) => { writes.push(data); return true }
+
+  try {
+    const { OpencodeBellPlugin: PluginBoth } =
+      await import("../index.js?test=outputs-bell-osc")
+    const plugin = await PluginBoth()
+
+    await plugin.event({ event: { type: "permission.asked", properties: { sessionID: "s-both" } } })
+
+    assert.deepEqual(writes, ["\x1b]9;OpenCode permission requested\x07", "\x07"])
+  } finally {
+    delete process.env.OPENCODE_BELL_OUTPUTS
+    if (origIsTTY) {
+      Object.defineProperty(process.stdout, "isTTY", origIsTTY)
+    } else {
+      delete process.stdout.isTTY
+    }
+    process.stdout.write = origWrite
+  }
+})

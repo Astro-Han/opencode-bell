@@ -1,6 +1,6 @@
 {
   "name": "opencode-bell",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "OpenCode plugin: privacy-friendly terminal bell notifications",
   "license": "MIT",
   "type": "module",
