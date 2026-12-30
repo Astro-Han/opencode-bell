@@ -28,7 +28,7 @@ Copy `index.js` into `~/.config/opencode/plugins/` and restart OpenCode.
 
 ## Configuration
 
-Two environment variables control behavior:
+Three environment variables control behavior:
 
 | Variable | Default | Description |
 |---|---|---|

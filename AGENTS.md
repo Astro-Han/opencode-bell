@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+本文件为在此仓库工作的编码代理提供约束与开发指引。
 
 ## Project
 
@@ -24,13 +24,7 @@ node -e "import('./index.js')"  # 烟雾测试：验证模块可导入
 - **会话级防抖**：以 `eventType:sessionId` 为 key，默认 1200ms 内同 key 最多响铃一次
 - **TTY 守卫**：`process.stdout.isTTY` 为 false 时静默跳过
 
-### 环境变量配置
-
-| 变量 | 说明 | 默认值 |
-|------|------|--------|
-| `OPENCODE_BELL_EVENTS` | 逗号分隔的监听事件列表 | `permission.asked,question.asked,session.idle,session.error` |
-| `OPENCODE_BELL_OUTPUTS` | 逗号分隔的输出方式，支持 `bell` 和 `osc` | `bell` |
-| `OPENCODE_BELL_DEBOUNCE` | 防抖窗口，单位毫秒 | `1200` |
+环境变量配置（`OPENCODE_BELL_EVENTS`、`OPENCODE_BELL_OUTPUTS`、`OPENCODE_BELL_DEBOUNCE`）见 `README.md`。
 
 ### 测试辅助
 
